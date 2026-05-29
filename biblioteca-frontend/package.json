@@ -1,0 +1,18 @@
+{
+    "name": "biblioteca-frontend",
+    "version": "1.0.0",
+    "description": "Frontend do Sistema de Biblioteca - Desafio 3 Compass UOL",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview",
+        "serve": "vite preview --port 3000"
+    },
+    "devDependencies": {
+        "vite": "^5.0.0",
+        "typescript": "^5.0.0",
+        "@types/node": "^20.0.0"
+    },
+    "author": "Andrey Felipe de Lima"
+}

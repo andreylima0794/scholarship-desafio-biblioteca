@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Biblioteca - Compass UOL</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <script src="https://unpkg.com/lucide"></script>
+</head>
+
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="header-title-group">
+        <div class="library-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+            </path>
+          </svg>
+        </div>
+        <div class="title-content">
+          <h1>Gerenciador de Biblioteca</h1>
+          <p>Livros e Usuários - Compass UOL</p>
+        </div>
+      </div>
+
+      <button id="theme-toggle" class="btn btn-secondary">
+        <span id="theme-icon"></span>
+      </button>
+    </header>
+
+    <nav class="navigation">
+      <button id="btn-dashboard" class="nav-btn">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        Dashboard
+      </button>
+      <button id="btn-livros" class="nav-btn active">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+          </path>
+        </svg>
+        Livros
+      </button>
+      <button id="btn-usuarios" class="nav-btn">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z">
+          </path>
+        </svg>
+        Usuários
+      </button>
+    </nav>
+
+    <div id="messages-area" class="messages-area"></div>
+
+    <main id="dashboard-section" class="section">
+      <div class="breadcrumb">
+        <span class="breadcrumb-item active">Dashboard</span>
+      </div>
+
+      <div class="section-header">
+        <h2>Estatísticas da Biblioteca</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total de Livros</h3>
+          <p id="stat-total-livros" class="stat-value">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Livros Disponíveis</h3>
+          <p id="stat-livros-disponiveis" class="stat-value">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Livros Emprestados</h3>
+          <p id="stat-livros-emprestados" class="stat-value">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Total de Usuários</h3>
+          <p id="stat-total-usuarios" class="stat-value">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Usuários com Livros</h3>
+          <p id="stat-usuarios-com-livros" class="stat-value">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Usuários Sem Livros</h3>
+          <p id="stat-usuarios-sem-livros" class="stat-value">0</p>
+        </div>
+      </div>
+    </main>
+
+    <main id="livros-section" class="section active">
+      <div class="breadcrumb">
+        <span class="breadcrumb-item">Início</span>
+        <span class="breadcrumb-separator">›</span>
+        <span class="breadcrumb-item active">Livros</span>
+      </div>
+
+      <div class="section-header">
+        <h2>Gerenciamento de Livros</h2>
+        <div>
+          <button id="btn-novo-livro" class="btn btn-primary tooltip" data-tooltip="Adicionar novo livro">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Novo Livro
+          </button>
+          <button id="btn-livros-disponiveis" class="btn btn-secondary tooltip"
+            data-tooltip="Filtrar livros disponíveis">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 12 2 2 4-4"></path>
+              <circle cx="12" cy="12" r="9"></circle>
+            </svg>
+            Disponíveis
+          </button>
+          <button id="btn-livros-emprestados" class="btn btn-secondary tooltip"
+            data-tooltip="Filtrar livros emprestados">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            </svg>
+            Emprestados
+          </button>
+          <button id="btn-todos-livros" class="btn btn-secondary tooltip" data-tooltip="Mostrar todos os livros">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+              </path>
+            </svg>
+            Todos
+          </button>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="buscar-livro" placeholder="Buscar livro por título, autor ou ano..."
+          class="search-input" />
+        <button id="btn-buscar-livro" class="btn btn-info tooltip" data-tooltip="Buscar livros">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="livros-cards-container" class="cards-container">
+        <div class="book-card">
+          <div class="book-badge badge-fiction">Ficção</div>
+          <h3>O Senhor dos Anéis</h3>
+          <p><strong>Autor:</strong> J.R.R. Tolkien</p>
+
+          <div class="book-meta">
+            <div class="book-meta-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              1954
+            </div>
+            <div class="book-meta-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+              </svg>
+              #001
+            </div>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 100%"></div>
+          </div>
+
+          <div class="card-status">
+            <span class="status-badge status-disponivel">Disponível</span>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn btn-success tooltip" data-tooltip="Emprestar livro">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path>
+              </svg>
+              Emprestar
+            </button>
+            <button class="action-btn btn-warning tooltip" data-tooltip="Editar informações">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-5"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              Editar
+            </button>
+            <button class="action-btn btn-danger tooltip" data-tooltip="Remover livro">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <polyline points="3,6 5,6 21,6"></polyline>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+              </svg>
+              Excluir
+            </button>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="book-badge badge-classic">Clássico</div>
+          <h3>1984</h3>
+          <p><strong>Autor:</strong> George Orwell</p>
+
+          <div class="book-meta">
+            <div class="book-meta-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              1949
+            </div>
+            <div class="book-meta-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+              </svg>
+              #002
+            </div>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 60%"></div>
+          </div>
+
+          <div class="card-status">
+            <span class="status-badge status-emprestado">Emprestado</span>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn btn-info tooltip" data-tooltip="Processar devolução">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+              </svg>
+              Devolver
+            </button>
+            <button class="action-btn btn-warning tooltip" data-tooltip="Editar informações">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-5"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              Editar
+            </button>
+            <button class="action-btn btn-danger tooltip" data-tooltip="Remover livro">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <polyline points="3,6 5,6 21,6"></polyline>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+              </svg>
+              Excluir
+            </button>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="book-badge badge-literature">Literatura</div>
+          <h3>Dom Casmurro</h3>
+          <p><strong>Autor:</strong> Machado de Assis</p>
+
+          <div class="book-meta">
+            <div class="book-meta-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              1899
+            </div>
+            <div class="book-meta-item">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="14" height="14">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"></path>
+              </svg>
+              #003
+            </div>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 100%"></div>
+          </div>
+
+          <div class="card-status">
+            <span class="status-badge status-disponivel">Disponível</span>
+          </div>
+          <div class="card-actions">
+            <button class="action-btn btn-success tooltip" data-tooltip="Emprestar livro">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path>
+              </svg>
+              Emprestar
+            </button>
+            <button class="action-btn btn-warning tooltip" data-tooltip="Editar informações">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-5"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              Editar
+            </button>
+            <button class="action-btn btn-danger tooltip" data-tooltip="Remover livro">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <polyline points="3,6 5,6 21,6"></polyline>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+              </svg>
+              Excluir
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <main id="usuarios-section" class="section">
+      <div class="breadcrumb">
+        <span class="breadcrumb-item">Início</span>
+        <span class="breadcrumb-separator">›</span>
+        <span class="breadcrumb-item active">Usuários</span>
+      </div>
+
+      <div class="section-header">
+        <h2>Gerenciamento de Usuários</h2>
+        <div>
+          <button id="btn-novo-usuario" class="btn btn-primary tooltip" data-tooltip="Adicionar novo usuário">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+            Novo Usuário
+          </button>
+          <button id="btn-usuarios-com-livros" class="btn btn-secondary tooltip"
+            data-tooltip="Filtrar usuários com livros">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253">
+              </path>
+            </svg>
+            Com Livros
+          </button>
+          <button id="btn-usuarios-sem-livros" class="btn btn-secondary tooltip"
+            data-tooltip="Filtrar usuários sem livros">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+            Sem Livros
+          </button>
+          <button id="btn-todos-usuarios" class="btn btn-secondary tooltip" data-tooltip="Mostrar todos os usuários">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z">
+              </path>
+            </svg>
+            Todos
+          </button>
+        </div>
+      </div>
+
+      <div class="search-container">
+        <input type="text" id="buscar-usuario" placeholder="Buscar usuário por nome..." class="search-input" />
+        <button id="btn-buscar-usuario" class="btn btn-info tooltip" data-tooltip="Buscar usuários">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>ID Usuário</th>
+              <th>Livros Emprestados</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="usuarios-tbody">
+            <tr>
+              <td>1</td>
+              <td>João Silva</td>
+              <td>12345</td>
+              <td>
+                <span class="status-badge status-emprestado">2 livros</span>
+              </td>
+              <td>
+                <button class="action-btn btn-info tooltip" data-tooltip="Ver detalhes">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                    </path>
+                  </svg>
+                  Ver
+                </button>
+                <button class="action-btn btn-warning tooltip" data-tooltip="Editar usuário">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-5"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  Editar
+                </button>
+                <button class="action-btn btn-danger tooltip" data-tooltip="Remover usuário">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                    <polyline points="3,6 5,6 21,6"></polyline>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                  </svg>
+                  Excluir
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Maria Santos</td>
+              <td>67890</td>
+              <td>
+                <span class="status-badge status-disponivel">0 livros</span>
+              </td>
+              <td>
+                <button class="action-btn btn-info tooltip" data-tooltip="Ver detalhes">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                    </path>
+                  </svg>
+                  Ver
+                </button>
+                <button class="action-btn btn-warning tooltip" data-tooltip="Editar usuário">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-5"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  Editar
+                </button>
+                <button class="action-btn btn-danger tooltip" data-tooltip="Remover usuário">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                    <polyline points="3,6 5,6 21,6"></polyline>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path>
+                  </svg>
+                  Excluir
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <div id="modal-livro" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-livro-title">Novo Livro</h3>
+          <span class="close">&times;</span>
+        </div>
+        <form id="form-livro" class="form">
+          <div class="form-group">
+            <label for="livro-titulo">Título:</label>
+            <input type="text" id="livro-titulo" required maxlength="200" />
+          </div>
+          <div class="form-group">
+            <label for="livro-autor">Autor:</label>
+            <input type="text" id="livro-autor" required maxlength="150" />
+          </div>
+          <div class="form-group">
+            <label for="livro-ano">Ano de Publicação:</label>
+            <input type="number" id="livro-ano" required min="1" max="2030" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                </path>
+              </svg>
+              Salvar
+            </button>
+            <button type="button" class="btn btn-secondary" id="cancel-livro">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modal-usuario" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-usuario-title">Novo Usuário</h3>
+          <span class="close">&times;</span>
+        </div>
+        <form id="form-usuario" class="form">
+          <div class="form-group">
+            <label for="usuario-nome">Nome:</label>
+            <input type="text" id="usuario-nome" required maxlength="100" />
+          </div>
+          <div class="form-group">
+            <label for="usuario-id">ID do Usuário:</label>
+            <input type="number" id="usuario-id" required min="1" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                </path>
+              </svg>
+              Salvar
+            </button>
+            <button type="button" class="btn btn-secondary" id="cancel-usuario">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modal-emprestimo" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Emprestar Livro</h3>
+          <span class="close">&times;</span>
+        </div>
+        <div class="form">
+          <p id="emprestimo-info"></p>
+          <div class="form-group">
+            <label for="select-usuario">Selecionar Usuário:</label>
+            <select id="select-usuario" required>
+              <option value="">Selecione um usuário...</option>
+              <option value="1">João Silva</option>
+              <option value="2">Maria Santos</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button id="confirmar-emprestimo" class="btn btn-primary">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path>
+              </svg>
+              Confirmar
+            </button>
+            <button type="button" class="btn btn-secondary" id="cancel-emprestimo">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-livros-usuario" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-livros-usuario-title">Livros Emprestados</h3>
+          <span class="close">&times;</span>
+        </div>
+        <div class="table-container" style="padding: 20px; margin: 0">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Ano</th>
+              </tr>
+            </thead>
+            <tbody id="livros-usuario-tbody">
+              <tr>
+                <td>001</td>
+                <td>O Senhor dos Anéis</td>
+                <td>J.R.R. Tolkien</td>
+                <td>1954</td>
+              </tr>
+              <tr>
+                <td>002</td>
+                <td>1984</td>
+                <td>George Orwell</td>
+                <td>1949</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p style="color: white; font-weight: 600; margin-top: 15px">
+      Carregando...
+    </p>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
